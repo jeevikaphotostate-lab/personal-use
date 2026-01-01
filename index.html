@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital All Service</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;font-family:Arial;background:#f2f4f7}
+header{
+background:linear-gradient(90deg,#0d6efd,#084298);
+color:#fff;padding:22px;text-align:center}
+.topbar{
+background:#fff;padding:10px;
+display:flex;gap:10px;flex-wrap:wrap;
+justify-content:center}
+input,select{
+padding:10px;border:1px solid #ccc;
+border-radius:6px;min-width:200px}
+.container{padding:15px}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:14px}
+.card{
+background:#fff;border-radius:12px;
+padding:15px;text-align:center;
+box-shadow:0 2px 8px rgba(0,0,0,.12);
+cursor:pointer}
+.card img{width:60px;height:60px}
+.card span{font-size:12px;color:#777}
+.details{
+display:none;background:#fff;
+padding:20px;border-radius:12px;
+box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{
+padding:10px 18px;
+border:none;border-radius:6px;
+background:#0d6efd;color:#fff;
+cursor:pointer}
+footer{
+background:#222;color:#ccc;
+text-align:center;padding:12px;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>DIGITAL ALL SERVICE</h1>
+<p>All Digital & Government Services in One Place</p>
+</header>
+
+<div class="topbar">
+<input id="search" placeholder="Search service">
+<select id="cat">
+<option value="all">All Category</option>
+<option>Aadhaar</option>
+<option>PAN</option>
+<option>Voter</option>
+<option>Health</option>
+<option>Labour</option>
+<option>Transport</option>
+<option>Digital</option>
+</select>
+</div>
+
+<div class="container">
+
+<!-- LIST -->
+<div class="grid" id="list"></div>
+
+<!-- DETAILS PAGE -->
+<div class="details" id="detail">
+<button onclick="back()">⬅ Back</button>
+<h2 id="dname"></h2>
+<img id="dimg" width="80"><br><br>
+<p><b>Category:</b> <span id="dcat"></span></p>
+<p><b>Required Documents:</b></p>
+<ul id="ddocs"></ul>
+<p><b>Service Description:</b></p>
+<p id="ddesc"></p>
+<button>Apply Now</button>
+</div>
+
+</div>
+
+<footer>
+This is a private service portal. We are not affiliated with any government authority.
+</footer>
+
+<script>
+const services=[
+{
+c:"Aadhaar",
+n:"Aadhaar Download",
+i:"https://img.icons8.com/color/96/aadhaar.png",
+desc:"Download Aadhaar card in PDF format.",
+docs:["Aadhaar Number","OTP linked mobile"]
+},
+{
+c:"PAN",
+n:"New PAN Apply",
+i:"https://img.icons8.com/color/96/india-pan-card.png",
+desc:"Apply for new PAN card online.",
+docs:["Aadhaar Card","Photo","Signature"]
+},
+{
+c:"Voter",
+n:"Voter ID Apply",
+i:"https://img.icons8.com/color/96/vote.png",
+desc:"Apply for new voter ID card.",
+docs:["Aadhaar","Address Proof","Photo"]
+},
+{
+c:"Health",
+n:"Ayushman Card",
+i:"https://img.icons8.com/color/96/health-card.png",
+desc:"Generate Ayushman Bharat card.",
+docs:["Aadhaar","Ration Card"]
+},
+{
+c:"Labour",
+n:"e-Shram Card",
+i:"https://img.icons8.com/color/96/construction-worker.png",
+desc:"Register worker under e-Shram portal.",
